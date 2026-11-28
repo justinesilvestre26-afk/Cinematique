@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Website</title>
+
+  <!-- CSS lives in its own file -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- apply the saved theme before first paint so the page does not flash -->
+  <script>
+    try { var th = localStorage.getItem('moviewebsite.theme'); if (th) document.documentElement.setAttribute('data-theme', th); } catch (e) {}
+  </script>
+</head>
+
+<body>
+
+  <!-- ============ STICKY HEADER (position: sticky) ============ -->
+  <header class="site-header">
+    <div class="shell nav">
+
+      <a class="brand" href="#top">
+        <span class="mark">&#127916;</span> Movie Website
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#now" class="active">Now Showing</a></li>
+          <li><a href="#genres">Genres</a></li>
+          <li><a href="#featured">Featured</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <label class="search">
+          <span aria-hidden="true">&#128269;</span>
+          <input type="search" id="searchInput" placeholder="Search films…" aria-label="Search films">
+        </label>
+        <!-- opens the LOGIN / REGISTER form below -->
+        <button class="theme-toggle" id="themeBtn" type="button" title="Switch light / dark theme" aria-label="Switch light or dark theme">&#9790;</button>
+        <button class="nav-cta" id="authBtn" type="button" data-action="auth">Sign in</button>
+      </div>
+
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO (relative + absolute) ============ -->
+    <section class="hero">
+      <!-- real photo layer, sitting under the gradient backdrop -->
+      <img class="hero-photo" src="images/hero.jpg" alt="">
+      <div class="hero-backdrop"></div>
+
+      <div class="shell">
+        <div class="hero-copy">
+          <span class="tagline">&#10022; Featured film</span>
+          <h1>The Time <em>Machine</em></h1>
+          <p>
+            A Victorian inventor builds a machine that carries him past two world
+            wars and into the year 802,701 &mdash; where humanity has quietly split in two.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-ghost" type="button" data-action="trailer" data-title="The Time Machine">Watch trailer</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NOW SHOWING + GENRE BROWSER (grid + 1fr) ============ -->
+    <section class="band" id="now">
+      <div class="shell">
+
+        <div class="band-head">
+          <div>
+            <p class="eyebrow">Top 12 this week</p>
+            <h2>Now Showing</h2>
+          </div>
+          <button class="link-quiet" type="button" data-action="seeall">See all films &rarr;</button>
+        </div>
+
+        <!-- ----------------------------------------------------------------
+             GENRE BROWSER — moved to the TOP, right above the movie posters.
+             (flex-wrap: wrap, from the flexbox lesson)
+             ---------------------------------------------------------------- -->
+        <div class="genre-bar" id="genres">
+          <div class="genre-bar-head">
+            <span class="genre-bar-title">&#127860; Browse by genre</span>
+            <span class="genre-bar-hint" id="genreHint">All genres</span>
+          </div>
+
+          <div class="genre-row" id="genreRow">
+            <button class="genre active" type="button" data-filter="all">All</button>
+            <button class="genre" type="button" data-filter="sci-fi">Sci-Fi</button>
+            <button class="genre" type="button" data-filter="drama">Drama</button>
+            <button class="genre" type="button" data-filter="thriller">Thriller</button>
+            <button class="genre" type="button" data-filter="comedy">Comedy</button>
+            <button class="genre" type="button" data-filter="horror">Horror</button>
+            <button class="genre" type="button" data-filter="documentary">Documentary</button>
+            <button class="genre" type="button" data-filter="animation">Animation</button>
+            <button class="genre" type="button" data-filter="romance">Romance</button>
+            <button class="genre" type="button" data-filter="mystery">Mystery</button>
+            <button class="genre" type="button" data-filter="western">Western</button>
+            <button class="genre" type="button" data-filter="watchlist" data-label="Watchlist">&#9829; Watchlist<span class="wl-count" id="wlCount">0</span></button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <p class="result-count" id="resultCount"></p>
+          <label class="sort">
+            <span>Sort by</span>
+            <select id="sortSelect" aria-label="Sort films">
+              <option value="default">Default</option>
+              <option value="rank">Chart rank (#1 first)</option>
+              <option value="score">Score (high to low)</option>
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="az">Title A&ndash;Z</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="poster-wall" id="posterWall">
+
+          <article class="card" data-genre="sci-fi" data-title="The Time Machine" data-action="review" tabindex="0" role="button" aria-label="Open the review for The Time Machine">
+            <div class="poster">
+              <img class="poster-img" src="images/poster-01.jpg" alt="The Time Machine poster" loading="lazy">
+              <span class="rank">#4</span><span class="score">&#9733; 7.5</span>
+            </div>
+            <div class="card-body">
+              <h3>The Time Machine</h3>
+              <div class="meta"><span>Sci-Fi</span><span class="chip">1960</span><span class="chip">1h 43m</span></div>
+              <div class="card-foot">
+                <span class="foot-actions">
+                  <span class="link-quiet" aria-hidden="true">Read the review &rarr;</span>
+                </span>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-genre="thriller" data-title="Just One Drink" data-action="review" tabindex="0" role="button" aria-label="Open the review for Just One Drink">
+            <div class="poster">
+              <img class="poster-img" src="images/poster-02.jpg" alt="Just One Drink poster" loading="lazy">
+              <span class="rank">#5</span><span class="score">&#9733; 7.4</span>
+            </div>
+            <div class="card-body">
+              <h3>Just One Drink</h3>
+              <div class="meta"><span>Thriller</span><span class="chip">2015</span><span class="chip">19m</span></div>
+              <div class="card-foot">
+                <span class="foot-actions">
+                  <span class="link-quiet" aria-hidden="true">Read the review &rarr;</span>
+                </span>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-genre="drama" data-title="Norman" data-action="review" tabindex="0" role="button" aria-label="Open the review for Norman">
+            <div class="poster">
+              <img class="poster-img" src="images/poster-03.jpg" alt="Norman poster" loading="lazy">
+              <span class="rank">#11</span><span class="score">&#9733; 6.6</span>
+            </div>
+            <div class="card-body">
+              <h3>Norman</h3>
+              <div class="meta"><span>Drama</span><span class="chip">2014</span><span class="chip">1h 38m</span></div>
+              <div class="card-foot">
+                <span class="foot-actions">
+                  <span class="link-quiet" aria-hidden="true">Read the review &rarr;</span>
+                </span>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-genre="mystery" data-title="Mystery of the Wax Museum" data-action="review" tabindex="0" role="button" aria-label="Open the review for Mystery of the Wax Museum">
+            <div class="poster">
+              <img class="poster-img" src="images/poster-04.jpg" alt="Mystery of the Wax Museum poster" loading="lazy">
+              <span class="rank">#7</span><span class="score">&#9733; 7.0</span>
+            </div>
+            <div class="card-body">
+              <h3>Mystery of the Wax Museum</h3>
+              <div class="meta"><span>Mystery</span><span class="chip">1933</span><span class="chip">1h 17m</span></div>
+              <div class="card-foot">
+                <span class="foot-actions">
+                  <span class="link-quiet" aria-hidden="true">Read the review &rarr;</span>
+                </span>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-genre="western" data-title="Apache" data-action="review" tabindex="0" role="button" aria-label="Open the review for Apache">
+            <div class="poster">
+              <img class="poster-img" src="images/poster-05.jpg" alt="Apache poster" loading="lazy">
+              <span class="rank">#8</span><span class="score">&#9733; 6.9</span>
+            </div>
+            <div class="card-body">
+              <h3>Apache</h3>
+              <div class="meta"><span>Western</span><span class="chip">1954</span><span class="chip">1h 31m</span></div>
+              <div class="card-foot">
+                <span class="foot-actions">
+                  <span class="link-quiet" aria-hidden="true">Read the review &rarr;</span>
+                </span>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-genre="documentary" data-title="Home" data-action="review" tabindex="0" role="button" aria-label="Open the review for Home">
+            <div class="poster">
+              <img class="poster-img" src="images/poster-06.jpg" alt="Home poster" loading="lazy">
+              <span class="rank">#2</span><span class="score">&#9733; 8.0</span>
+            </div>
+            <div class="card-body">
+              <h3>Home</h3>
+              <div class="meta"><span>Documentary</span><span class="chip">2019</span><span class="chip">35m</span></div>
+              <div class="card-foot">
+                <span class="foot-actions">
+                  <span class="link-quiet" aria-hidden="true">Read the review &rarr;</span>
+                </span>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-genre="animation" data-title="Bobo & Bibi in Miami" data-action="review" tabindex="0" role="button" aria-label="Open the review for Bobo & Bibi in Miami">
+            <div class="poster">
+              <img class="poster-img" src="images/poster-07.jpg" alt="Bobo &amp; Bibi in Miami poster" loading="lazy">
+              <span class="rank">#1</span><span class="score">&#9733; 9.8</span>
+            </div>
+            <div class="card-body">
+              <h3>Bobo &amp; Bibi in Miami</h3>
+              <div class="meta"><span>Animation</span><span class="chip">2025</span><span class="chip">9m</span></div>
+              <div class="card-foot">
+                <span class="foot-actions">
+                  <span class="link-quiet" aria-hidden="true">Read the review &rarr;</span>
+                </span>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-genre="horror" data-title="Fading Petals" data-action="review" tabindex="0" role="button" aria-label="Open the review for Fading Petals">
+            <div class="poster">
+              <img class="poster-img" src="images/poster-08.jpg" alt="Fading Petals poster" loading="lazy">
+              <span class="rank">#12</span><span class="score">&#9733; 6.2</span>
+            </div>
+            <div class="card-body">
+              <h3>Fading Petals</h3>
+              <div class="meta"><span>Horror</span><span class="chip">2022</span><span class="chip">1h 33m</span></div>
+              <div class="card-foot">
+                <span class="foot-actions">
+                  <span class="link-quiet" aria-hidden="true">Read the review &rarr;</span>
+                </span>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-genre="drama" data-title="Lost Then Found" data-action="review" tabindex="0" role="button" aria-label="Open the review for Lost Then Found">
+            <div class="poster">
+              <img class="poster-img" src="images/poster-09.jpg" alt="Lost Then Found poster" loading="lazy">
+              <span class="rank">#3</span><span class="score">&#9733; 7.8</span>
+            </div>
+            <div class="card-body">
+              <h3>Lost Then Found</h3>
+              <div class="meta"><span>Drama</span><span class="chip">2024</span><span class="chip">Short</span></div>
+              <div class="card-foot">
+                <span class="foot-actions">
+                  <span class="link-quiet" aria-hidden="true">Read the review &rarr;</span>
+                </span>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-genre="comedy" data-title="High Society" data-action="review" tabindex="0" role="button" aria-label="Open the review for High Society">
+            <div class="poster">
+              <img class="poster-img" src="images/poster-10.jpg" alt="High Society poster" loading="lazy">
+              <span class="rank">#10</span><span class="score">&#9733; 6.9</span>
+            </div>
+            <div class="card-body">
+              <h3>High Society</h3>
+              <div class="meta"><span>Comedy</span><span class="chip">1956</span><span class="chip">1h 51m</span></div>
+              <div class="card-foot">
+                <span class="foot-actions">
+                  <span class="link-quiet" aria-hidden="true">Read the review &rarr;</span>
+                </span>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-genre="horror" data-title="Dracula" data-action="review" tabindex="0" role="button" aria-label="Open the review for Dracula">
+            <div class="poster">
+              <img class="poster-img" src="images/poster-11.jpg" alt="Dracula poster" loading="lazy">
+              <span class="rank">#6</span><span class="score">&#9733; 7.4</span>
+            </div>
+            <div class="card-body">
+              <h3>Dracula</h3>
+              <div class="meta"><span>Horror</span><span class="chip">1931</span><span class="chip">1h 15m</span></div>
+              <div class="card-foot">
+                <span class="foot-actions">
+                  <span class="link-quiet" aria-hidden="true">Read the review &rarr;</span>
+                </span>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-genre="romance" data-title="Anchors Aweigh" data-action="review" tabindex="0" role="button" aria-label="Open the review for Anchors Aweigh">
+            <div class="poster">
+              <img class="poster-img" src="images/poster-12.jpg" alt="Anchors Aweigh poster" loading="lazy">
+              <span class="rank">#9</span><span class="score">&#9733; 6.7</span>
+            </div>
+            <div class="card-body">
+              <h3>Anchors Aweigh</h3>
+              <div class="meta"><span>Romance</span><span class="chip">1945</span><span class="chip">2h 20m</span></div>
+              <div class="card-foot">
+                <span class="foot-actions">
+                  <span class="link-quiet" aria-hidden="true">Read the review &rarr;</span>
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="no-results" id="noResults">
+          <strong>No films found</strong>
+          Try another genre or clear your search.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ FEATURED (flex + align-items: stretch) ============ -->
+    <section class="band band-alt" id="featured">
+      <div class="shell">
+        <div class="band-head">
+          <div>
+            <p class="eyebrow">Editor's pick</p>
+            <h2>Featured this month</h2>
+          </div>
+          <button class="link-quiet" type="button" data-action="review" data-title="Mystery of the Wax Museum">Full review &rarr;</button>
+        </div>
+
+        <div class="feature">
+          <article class="feature-main">
+            <img class="feature-photo" src="images/poster-04.jpg" alt="">
+            <div class="inner">
+              <p class="eyebrow">Restored &middot; newly remastered</p>
+              <h3>Mystery of the Wax Museum</h3>
+              <p>
+                A disfigured sculptor rebuilds his wax museum in New York, and a
+                newspaper reporter starts to notice how lifelessly lifelike the
+                figures are. Two-strip Technicolor and pre-Code nerve.
+              </p>
+            </div>
+          </article>
+
+          <aside class="feature-side">
+            <button class="mini" type="button" data-action="review" data-title="Just One Drink">
+              <span class="thumb"><img src="images/poster-02.jpg" alt=""></span>
+              <span><strong>Just One Drink</strong><span>Thriller &middot; 19m</span></span>
+            </button>
+            <button class="mini" type="button" data-action="review" data-title="Norman">
+              <span class="thumb"><img src="images/poster-03.jpg" alt=""></span>
+              <span><strong>Norman</strong><span>Drama &middot; 1h 38m</span></span>
+            </button>
+            <button class="mini" type="button" data-action="review" data-title="Home">
+              <span class="thumb"><img src="images/poster-06.jpg" alt=""></span>
+              <span><strong>Home</strong><span>Documentary &middot; 35m</span></span>
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT (grid + 1fr, same tokens as the rest) ============ -->
+    <section class="band about" id="about">
+      <div class="shell">
+
+        <div class="band-head">
+          <div>
+            <p class="eyebrow">About</p>
+            <h2>About Movie Website</h2>
+          </div>
+        </div>
+
+        <div class="about-intro">
+          <p class="about-lead">
+            Movie Website is a small film site for people who like to read about movies
+            before they watch them. Browse a hand-picked catalogue of twelve films, from
+            1930s horror to a 2025 animated short, then open any film for its full review.
+          </p>
+          <p>
+            It is a browse-only build: you can read, search, sort, save and rate films, but
+            there is nothing to buy or book. The whole site runs from a single folder.
+            There is no server and no database, so your account, watchlist and reviews
+            stay in your own browser.
+          </p>
+        </div>
+
+        <!-- numbers are filled in by script.js from the film list, so they never go stale -->
+        <ul class="about-stats" aria-label="The site in numbers">
+          <li><strong id="statFilms">12</strong><span>films</span></li>
+          <li><strong id="statGenres">10</strong><span>genres</span></li>
+          <li><strong id="statYears">94</strong><span>years of cinema</span></li>
+          <li><strong id="statSaved">0</strong><span>films in your watchlist</span></li>
+        </ul>
+
+        <h3 class="about-sub">What you can do here</h3>
+        <div class="about-grid">
+          <article class="about-card">
+            <span class="about-ico" aria-hidden="true">&#127860;</span>
+            <h4>Browse by genre</h4>
+            <p>Ten genres, one click each. Combine a genre with the search box to narrow it down.</p>
+          </article>
+          <article class="about-card">
+            <span class="about-ico" aria-hidden="true">&#128220;</span>
+            <h4>Read full reviews</h4>
+            <p>Every film has a synopsis, director, cast, a three-paragraph review and a verdict.</p>
+          </article>
+          <article class="about-card">
+            <span class="about-ico" aria-hidden="true">&#9829;</span>
+            <h4>Keep a watchlist</h4>
+            <p>Tap the heart on any poster to save it. Each account keeps its own list.</p>
+          </article>
+          <article class="about-card">
+            <span class="about-ico" aria-hidden="true">&#9733;</span>
+            <h4>Rate and comment</h4>
+            <p>Give a film one to five stars and leave a short comment. Members' average is shown.</p>
+          </article>
+          <article class="about-card">
+            <span class="about-ico" aria-hidden="true">&#9654;</span>
+            <h4>Find the trailer</h4>
+            <p>One button opens the film's trailer search on YouTube in a new tab.</p>
+          </article>
+          <article class="about-card">
+            <span class="about-ico" aria-hidden="true">&#9790;</span>
+            <h4>Light or dark</h4>
+            <p>Switch the theme from the header. The site remembers your choice.</p>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FIXED BUTTON (position: fixed) ============ -->
+  <button class="to-top" id="toTop" type="button" title="Back to top" aria-label="Back to top">&#8593;</button>
+
+  <!-- custom, non-blocking alert -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ======================================================================
+       LOGIN / REGISTER FORM — the "Sign in" button in the header opens this.
+       Two tabs share one card:  Sign in  +  Create account.
+       ====================================================================== -->
+  <div class="auth-overlay" id="authOverlay" aria-hidden="true">
+    <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authHeading">
+
+      <button class="overlay-close" id="authClose" type="button" aria-label="Close">&#10005;</button>
+
+      <div class="auth-brand">
+        <span class="mark">&#127916;</span>
+        <div>
+          <strong id="authHeading">Movie Website account</strong>
+          <span id="authSubtitle">Sign in to your account</span>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" type="button" data-auth-tab="login" role="tab" aria-selected="true">Sign in</button>
+        <button class="auth-tab" type="button" data-auth-tab="register" role="tab" aria-selected="false">Create account</button>
+      </div>
+
+      <!-- ---------- LOGIN ---------- -->
+      <form class="auth-form active" id="loginForm" data-panel="login" novalidate>
+        <label class="field">
+          <span>Email</span>
+          <input type="email" id="loginEmail" name="email" placeholder="you@example.com" autocomplete="email">
+          <em class="field-error" data-error-for="loginEmail"></em>
+        </label>
+
+        <label class="field">
+          <span>Password</span>
+          <span class="pw">
+            <input type="password" id="loginPassword" name="password" placeholder="Your password" autocomplete="current-password">
+            <button class="pw-toggle" type="button" data-toggle-pw="loginPassword" aria-label="Show password">&#128065;</button>
+          </span>
+          <em class="field-error" data-error-for="loginPassword"></em>
+        </label>
+
+        <div class="field-row">
+          <label class="check"><input type="checkbox" id="rememberMe" checked><span>Remember me</span></label>
+          <button class="link-quiet" type="button" id="forgotLink">Forgot password?</button>
+        </div>
+
+        <button class="btn btn-primary auth-submit" type="submit">Sign in</button>
+        <p class="auth-switch">New here? <button type="button" data-auth-tab="register">Create an account</button></p>
+      </form>
+
+      <!-- ---------- REGISTER ---------- -->
+      <form class="auth-form" id="registerForm" data-panel="register" novalidate>
+        <label class="field">
+          <span>Full name</span>
+          <input type="text" id="regName" name="name" placeholder="Juan Dela Cruz" autocomplete="name">
+          <em class="field-error" data-error-for="regName"></em>
+        </label>
+
+        <label class="field">
+          <span>Email</span>
+          <input type="email" id="regEmail" name="email" placeholder="you@example.com" autocomplete="email">
+          <em class="field-error" data-error-for="regEmail"></em>
+        </label>
+
+        <div class="field-grid">
+          <label class="field">
+            <span>Password</span>
+            <span class="pw">
+              <input type="password" id="regPassword" name="password" placeholder="Min. 6 characters" autocomplete="new-password">
+              <button class="pw-toggle" type="button" data-toggle-pw="regPassword" aria-label="Show password">&#128065;</button>
+            </span>
+            <em class="field-error" data-error-for="regPassword"></em>
+          </label>
+
+          <label class="field">
+            <span>Confirm password</span>
+            <span class="pw">
+              <input type="password" id="regConfirm" name="confirm" placeholder="Repeat password" autocomplete="new-password">
+              <button class="pw-toggle" type="button" data-toggle-pw="regConfirm" aria-label="Show password">&#128065;</button>
+            </span>
+            <em class="field-error" data-error-for="regConfirm"></em>
+          </label>
+        </div>
+
+        <label class="check field-terms">
+          <input type="checkbox" id="regTerms">
+          <span>I agree to the Terms of Service and Privacy Policy.</span>
+        </label>
+        <em class="field-error" data-error-for="regTerms"></em>
+
+        <button class="btn btn-primary auth-submit" type="submit">Create account</button>
+        <p class="auth-switch">Already a member? <button type="button" data-auth-tab="login">Sign in</button></p>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       FULL REVIEW — one dialog, filled from the FILMS table in script.js.
+       Opened by a card's "Review" link, the featured strip, or a mini.
+       ====================================================================== -->
+  <div class="review-overlay" id="reviewOverlay" aria-hidden="true">
+    <div class="review-card" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+
+      <button class="overlay-close" id="reviewClose" type="button" aria-label="Close">&#10005;</button>
+
+      <div class="review-head">
+        <img class="review-poster" id="reviewPoster" src="" alt="">
+        <div class="review-headtext">
+          <p class="eyebrow" id="reviewEyebrow">Full review</p>
+          <h3 id="reviewTitle">&nbsp;</h3>
+          <div class="review-stars" id="reviewStars"></div>
+          <p class="dlg-sub" id="reviewByline"></p>
+        </div>
+      </div>
+
+      <div class="modal-facts" id="reviewFacts"></div>
+
+      <div class="review-body" id="reviewBody"></div>
+
+      <div class="review-verdict" id="reviewVerdict"></div>
+
+      <!-- community ratings + comments, filled by script.js -->
+      <section class="user-reviews" id="userReviews" aria-label="Community reviews"></section>
+
+      <div class="dlg-actions">
+        <button class="btn btn-ghost" id="reviewTrailer" type="button" data-action="trailer" data-title="">&#9654; Trailer</button>
+        <button class="btn btn-ghost" id="reviewFav" type="button" data-action="fav" data-title="">&#9825; Add to watchlist</button>
+        <button class="btn btn-ghost" id="reviewClose2" type="button">Close</button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalMessage">
+
+      <div class="modal-icon" id="modalIcon">&#8505;&#65039;</div>
+
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <p class="modal-message" id="modalMessage"></p>
+
+      <div class="modal-facts" id="modalFacts"></div>
+
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modalCancel" type="button">Cancel</button>
+        <button class="btn btn-primary" id="modalOk" type="button">OK</button>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>&copy; <span id="year">2026</span> Movie Website &mdash; reference build</span>
+      <span>
+        <a href="#now">Now Showing</a> &nbsp;&middot;&nbsp;
+        <a href="#genres">Genres</a> &nbsp;&middot;&nbsp;
+        <a href="#about">About</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- JavaScript lives in its own file -->
+  <script src="script.js"></script>
+</body>
+</html>
